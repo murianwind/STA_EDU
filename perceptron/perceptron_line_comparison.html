@@ -83,12 +83,8 @@
   --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
 }</style><style>body { padding: 16px; background: var(--surface-1); }
 #vis-container { overflow: visible; }
-.main-grid{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start;}
-.chart-col{display:flex;gap:16px;align-items:flex-start;flex:0 1 776px;min-width:0;}
-@media (max-width:700px){.chart-col{flex-wrap:wrap;}}
-.chart-col>#plot{flex:0 0 auto;}
-.traj-box{flex:0 1 460px;min-width:0;}
-.info-col{flex:1 1 380px;min-width:0;}
+.main-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;align-items:start;}
+.main-grid>*{min-width:0;}
 </style></head><body><svg style="position:absolute;width:0;height:0" aria-hidden="true">
     <defs>
       <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
@@ -121,25 +117,26 @@
   <input type="range" id="ep" min="1" max="1" value="1" step="1" style="flex:1;">
   <span id="eplabel" style="font-size:14px;font-weight:500;min-width:100px;text-align:right;"></span>
 </div>
-<div style="display:flex;flex-wrap:wrap;gap:16px;margin-bottom:6px;font-size:12px;color:var(--text-secondary);align-items:center;">
-  <span style="display:flex;align-items:center;gap:4px;"><svg width="24" height="8"><line x1="0" y1="4" x2="24" y2="4" stroke="#eb6834" stroke-width="3"></line></svg>모델 경계</span>
-  <span style="display:flex;align-items:center;gap:4px;"><svg width="24" height="8"><line x1="0" y1="4" x2="24" y2="4" stroke="#1baf7a" stroke-width="2.5" stroke-dasharray="7 4"></line></svg>목표 직선</span>
-</div>
 <div class="main-grid">
-  <div class="chart-col">
-    <svg id="plot" viewBox="0 0 400 400" width="100%" style="width:300px;max-width:100%;display:block;" role="img" aria-label="x y 평면의 결정 경계와 목표 직선"></svg>
-    <div class="traj-box">
-      <div style="display:flex;flex-wrap:wrap;gap:16px;margin-bottom:6px;font-size:12px;color:var(--text-secondary);align-items:center;">
-        <span style="font-size:13px;font-weight:500;color:var(--text-primary);">wx, wy, b 변화</span>
-        <span style="display:flex;align-items:center;gap:4px;"><svg width="22" height="8"><line x1="0" y1="4" x2="22" y2="4" stroke="#2a78d6" stroke-width="2"></line></svg>wx</span>
-        <span style="display:flex;align-items:center;gap:4px;"><svg width="22" height="8"><line x1="0" y1="4" x2="22" y2="4" stroke="#eb6834" stroke-width="2" stroke-dasharray="5 3"></line></svg>wy</span>
-        <span style="display:flex;align-items:center;gap:4px;"><svg width="22" height="8"><line x1="0" y1="4" x2="22" y2="4" stroke="#1baf7a" stroke-width="2" stroke-dasharray="1.5 3"></line></svg>b</span>
-        <span style="color:var(--text-muted);">클릭 시 해당 시점으로 이동</span>
-      </div>
-      <svg id="traj" viewBox="0 0 460 170" width="100%" role="img" aria-label="에포크에 따른 wx, wy, b 값의 변화" style="cursor:pointer;"></svg>
+  <div>
+    <div style="display:flex;flex-wrap:wrap;gap:16px;margin-bottom:6px;font-size:12px;color:var(--text-secondary);align-items:center;">
+      <span style="font-size:13px;font-weight:500;color:var(--text-primary);">결정 경계</span>
+      <span style="display:flex;align-items:center;gap:4px;"><svg width="24" height="8"><line x1="0" y1="4" x2="24" y2="4" stroke="#eb6834" stroke-width="3"></line></svg>모델 경계</span>
+      <span style="display:flex;align-items:center;gap:4px;"><svg width="24" height="8"><line x1="0" y1="4" x2="24" y2="4" stroke="#1baf7a" stroke-width="2.5" stroke-dasharray="7 4"></line></svg>목표 직선</span>
     </div>
+    <svg id="plot" viewBox="0 0 400 400" width="100%" role="img" aria-label="x y 평면의 결정 경계와 목표 직선" style="display:block;"></svg>
   </div>
-  <div class="info-col">
+  <div>
+    <div style="display:flex;flex-wrap:wrap;gap:16px;margin-bottom:6px;font-size:12px;color:var(--text-secondary);align-items:center;">
+      <span style="font-size:13px;font-weight:500;color:var(--text-primary);">wx, wy, b 변화</span>
+      <span style="display:flex;align-items:center;gap:4px;"><svg width="22" height="8"><line x1="0" y1="4" x2="22" y2="4" stroke="#2a78d6" stroke-width="2"></line></svg>wx</span>
+      <span style="display:flex;align-items:center;gap:4px;"><svg width="22" height="8"><line x1="0" y1="4" x2="22" y2="4" stroke="#eb6834" stroke-width="2" stroke-dasharray="5 3"></line></svg>wy</span>
+      <span style="display:flex;align-items:center;gap:4px;"><svg width="22" height="8"><line x1="0" y1="4" x2="22" y2="4" stroke="#1baf7a" stroke-width="2" stroke-dasharray="1.5 3"></line></svg>b</span>
+      <span style="color:var(--text-muted);">클릭 시 해당 시점으로 이동</span>
+    </div>
+    <svg id="traj" viewBox="0 0 400 300" width="100%" role="img" aria-label="에포크에 따른 wx, wy, b 값의 변화" style="cursor:pointer;"></svg>
+  </div>
+  <div>
     <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px;">
       <div style="background:var(--bg-neutral);border-radius:var(--radius);padding:8px 10px;"><div style="font-size:12px;color:var(--text-secondary);">wx</div><div id="wx" style="font-size:18px;font-weight:500;"></div></div>
       <div style="background:var(--bg-neutral);border-radius:var(--radius);padding:8px 10px;"><div style="font-size:12px;color:var(--text-secondary);">wy</div><div id="wy" style="font-size:18px;font-weight:500;"></div></div>
@@ -240,7 +237,7 @@ function line(wx,wy,b){
   if(wx!==0)[LO,HI].forEach(y=>{const x=-(wy*y+b)/wx;if(x>LO+1e-9&&x<HI-1e-9)pts.push([x,y]);});
   return pts.length>=2?[pts[0],pts[pts.length-1]]:null;
 }
-const TL=44,TR=16,TT=12,TB=28,TW=460,TH=170;
+const TL=44,TR=16,TT=12,TB=28,TW=400,TH=300;
 function drawTraj(idx){
   const ps=$('persample').checked,series=ps?rows:rows.filter((_,i)=>i%4===0);
   const m=series.length,cur=ps?idx:idx/4;
