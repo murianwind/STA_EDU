@@ -124,7 +124,7 @@
       <span style="display:flex;align-items:center;gap:4px;"><svg width="24" height="8"><line x1="0" y1="4" x2="24" y2="4" stroke="#eb6834" stroke-width="3"></line></svg>모델 경계</span>
       <span style="display:flex;align-items:center;gap:4px;"><svg width="24" height="8"><line x1="0" y1="4" x2="24" y2="4" stroke="#1baf7a" stroke-width="2.5" stroke-dasharray="7 4"></line></svg>목표 직선</span>
     </div>
-    <svg id="plot" viewBox="0 0 400 400" width="100%" role="img" aria-label="x y 평면의 결정 경계와 목표 직선" style="display:block;"></svg>
+    <svg id="plot" viewBox="0 16 400 384" width="100%" role="img" aria-label="x y 평면의 결정 경계와 목표 직선" style="display:block;"></svg>
   </div>
   <div>
     <div style="display:flex;flex-wrap:wrap;gap:16px;margin-bottom:6px;font-size:12px;color:var(--text-secondary);align-items:center;">
@@ -137,10 +137,10 @@
     <div style="margin-top:4px;font-size:12px;color:var(--text-muted);">클릭하면 해당 시점으로 이동</div>
   </div>
   <div>
-    <div style="display:flex;flex-wrap:wrap;gap:16px;margin-bottom:6px;font-size:12px;color:var(--text-secondary);align-items:center;">
+    <div style="display:flex;flex-wrap:wrap;gap:16px;margin-bottom:6px;min-height:19px;font-size:12px;color:var(--text-secondary);align-items:center;">
       <span style="font-size:13px;font-weight:500;color:var(--text-primary);">현재 상태</span>
     </div>
-    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px;">
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding-top:5%;margin-bottom:12px;">
       <div style="background:var(--bg-neutral);border-radius:var(--radius);padding:8px 10px;"><div style="font-size:12px;color:var(--text-secondary);">wx</div><div id="wx" style="font-size:18px;font-weight:500;"></div></div>
       <div style="background:var(--bg-neutral);border-radius:var(--radius);padding:8px 10px;"><div style="font-size:12px;color:var(--text-secondary);">wy</div><div id="wy" style="font-size:18px;font-weight:500;"></div></div>
       <div style="background:var(--bg-neutral);border-radius:var(--radius);padding:8px 10px;"><div style="font-size:12px;color:var(--text-secondary);">b</div><div id="bb" style="font-size:18px;font-weight:500;"></div></div>
@@ -240,7 +240,7 @@ function line(wx,wy,b){
   if(wx!==0)[LO,HI].forEach(y=>{const x=-(wy*y+b)/wx;if(x>LO+1e-9&&x<HI-1e-9)pts.push([x,y]);});
   return pts.length>=2?[pts[0],pts[pts.length-1]]:null;
 }
-const TL=44,TR=16,TT=12,TB=28,TW=400,TH=300;
+const TL=44,TR=16,TT=20,TB=28,TW=400,TH=300;
 function drawTraj(idx){
   const ps=$('persample').checked,series=ps?rows:rows.filter((_,i)=>i%4===0);
   const m=series.length,cur=ps?idx:idx/4;
@@ -277,7 +277,7 @@ function draw(){
     g+=`<line x1="${sx(v)}" y1="${sy(LO)}" x2="${sx(v)}" y2="${sy(HI)}" stroke="var(--border)" stroke-width="0.5"/><line x1="${sx(LO)}" y1="${sy(v)}" x2="${sx(HI)}" y2="${sy(v)}" stroke="var(--border)" stroke-width="0.5"/>`;
     g+=`<text x="${sx(v)}" y="${400-P+16}" text-anchor="middle" font-size="11" fill="var(--text-muted)">${v}</text><text x="${P-8}" y="${sy(v)+4}" text-anchor="end" font-size="11" fill="var(--text-muted)">${v}</text>`;
   });
-  g+=`<text x="${400-P}" y="${400-6}" text-anchor="end" font-size="12" fill="var(--text-secondary)">x</text><text x="10" y="${P-12}" font-size="12" fill="var(--text-secondary)">y</text>`;
+  g+=`<text x="${400-P}" y="${400-6}" text-anchor="end" font-size="12" fill="var(--text-secondary)">x</text><text x="10" y="${P-8}" font-size="12" fill="var(--text-secondary)">y</text>`;
   const poly=clip(wx,wy,b);
   if(poly.length>2)g+=`<polygon points="${poly.map(p=>sx(p[0])+','+sy(p[1])).join(' ')}" fill="#2a78d6" fill-opacity="0.10"/>`;
   if($('trail').checked){
